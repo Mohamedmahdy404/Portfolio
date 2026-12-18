@@ -1,8 +1,5 @@
-import { motion } from "framer-motion";
-
 import { services } from "@/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { fadeIn, textVariant } from "@/utils/motion";
 import ServiceCard from "./ServiceCard";
 
 function Services() {
@@ -12,11 +9,8 @@ function Services() {
   return (
     <section className="services-section relative overflow-hidden px-3 pt-16 pb-2 sm:px-8 sm:py-24 md:py-32">
       <div className="relative z-10 mx-auto max-w-[1500px]">
-        <motion.div
-          variants={textVariant()}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
+        <div
+          data-reveal
           className="mx-auto mb-10 max-w-3xl text-center sm:mb-14 md:mb-20"
         >
           <p className="sectionSubText">{t.services.eyebrow}</p>
@@ -24,7 +18,7 @@ function Services() {
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-ctnSecondaryLight dark:text-ctnSecondaryDark sm:text-base">
             {t.services.subtitle}
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 sm:gap-y-14 lg:grid-cols-4 lg:gap-x-6">
           {t.services.items.map((service, index) => (
@@ -37,11 +31,8 @@ function Services() {
           ))}
         </div>
 
-        <motion.div
-          variants={fadeIn("up", "spring", 0.3, 0.8)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+        <div
+          data-reveal
           className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-3 text-center sm:mt-20 sm:flex-row sm:justify-center sm:gap-6"
         >
           <p className="text-sm font-semibold text-ctnPrimaryLight dark:text-ctnPrimaryDark sm:text-base">
@@ -55,7 +46,7 @@ function Services() {
           >
             {t.services.ctaButton}
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

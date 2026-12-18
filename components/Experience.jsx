@@ -3,13 +3,11 @@ import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
-import { motion } from "framer-motion";
 
 import "react-vertical-timeline-component/style.min.css";
 
 import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { textVariant } from "../utils/motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 function ExperienceCard({ experience, isArabic }) {
@@ -74,14 +72,14 @@ function Experience() {
   const { t, isArabic } = useLanguage();
 
   return (
-    <motion.section className="mt-0 w-full px-8 pb-8 pt-2 sm:mt-20 sm:p-8">
-      <motion.div variants={textVariant()}>
+    <section className="mt-0 w-full px-8 pb-8 pt-2 sm:mt-20 sm:p-8">
+      <div data-reveal>
         <p className={`sectionSubText text-center`}>{t.experience.eyebrow}</p>
         <h2 className={`sectionHeadText text-center`}>{t.experience.title}</h2>
-      </motion.div>
+      </div>
 
       <div className="mt-20 flex flex-col">
-        <VerticalTimeline lineColor="#7e8c9f">
+        <VerticalTimeline animate={false} lineColor="#7e8c9f">
           {experiences.map((experience, index) => (
             <ExperienceCard
               key={`experience-${index}`}
@@ -97,7 +95,7 @@ function Experience() {
           ))}
         </VerticalTimeline>
       </div>
-    </motion.section>
+    </section>
   );
 }
 

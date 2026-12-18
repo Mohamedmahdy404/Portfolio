@@ -1,8 +1,6 @@
 import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
-import { slideIn } from "../utils/motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 function Contact() {
@@ -99,16 +97,14 @@ function Contact() {
   };
 
   return (
-    <motion.div
-      variants={slideIn(isArabic ? "right" : "left", "tween", 0.2, 1)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true }}
+    <div
       className={`xl:my-36 md:w-2/5 w-full bg-bgSecondaryDark p-8 rounded-2xl shadow-md shadow-primary ${isArabic ? "xl:mr-36 lg:mr-16 md:mr-10 text-right" : "xl:ml-36 lg:ml-16 md:ml-10"}`}
       id="contact"
     >
-      <p className={"sectionSubText text-ctnSecondaryDark"}>{t.contact.eyebrow}</p>
-      <h3 className={"sectionHeadText text-ctnPrimaryDark"}>{t.contact.title}</h3>
+      <div data-reveal>
+        <p className={"sectionSubText text-ctnSecondaryDark"}>{t.contact.eyebrow}</p>
+        <h3 className={"sectionHeadText text-ctnPrimaryDark"}>{t.contact.title}</h3>
+      </div>
 
       <form
         ref={formRef}
@@ -193,7 +189,7 @@ function Contact() {
           {loading ? t.contact.sending : t.contact.send}
         </button>
       </form>
-    </motion.div>
+    </div>
   );
 }
 

@@ -1,0 +1,93 @@
+:root {
+  --portfolio-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes portfolio-rise {
+  from {
+    opacity: var(--entry-opacity, 0);
+    transform: translateY(var(--entry-distance, 12px));
+  }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.entry-word, .entry-unit {
+  display: inline-block;
+}
+
+.entry-word {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="pending"]:not(:focus-within) { opacity: 0; }
+
+  [data-reveal-state="shown"]:not(:focus-within) {
+    animation: portfolio-rise .34s var(--portfolio-ease) backwards;
+  }
+
+  [data-hero-ready="true"] .entry-unit {
+    animation: portfolio-rise .4s var(--portfolio-ease) calc(.045s + .2s * var(--entry-progress)) backwards;
+    --entry-opacity: .15;
+  }
+
+  [data-hero-ready="true"] [data-hero-copy] {
+    animation: portfolio-rise .36s var(--portfolio-ease) .17s backwards;
+    --entry-opacity: .28;
+  }
+
+  [data-hero-ready="true"] [data-hero-actions]:not(:focus-within) {
+    animation: portfolio-rise .32s var(--portfolio-ease) .24s backwards;
+    --entry-opacity: .55;
+    --entry-distance: 8px;
+  }
+
+  @media (min-width: 1024px) {
+    [data-reveal-state="shown"]:not(:focus-within) {
+      --entry-distance: 20px;
+      animation-duration: var(--entry-duration, .6s);
+      animation-delay: var(--entry-delay, 0s);
+    }
+
+    [data-reveal="title"][data-reveal-state="shown"] {
+      animation: none;
+    }
+
+    [data-reveal="title"][data-reveal-state="shown"] .entry-unit {
+      animation: portfolio-rise .6s var(--portfolio-ease) calc(.2s + .5s * var(--entry-progress)) backwards;
+      --entry-distance: 18px;
+    }
+
+    [data-hero-ready="true"] .entry-unit {
+      --entry-distance: 23px;
+      animation-duration: .7s;
+      animation-delay: calc(.2s + .5s * var(--entry-progress));
+    }
+
+    [data-hero-ready="true"] [data-hero-copy] {
+      animation-duration: .6s;
+      animation-delay: .8s;
+    }
+
+    [data-hero-ready="true"] [data-hero-actions]:not(:focus-within) {
+      animation-duration: .6s;
+      animation-delay: .96s;
+    }
+
+    @supports (animation-timeline: view()) {
+      .about-media-entry {
+        animation: about-media-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 25% entry 90%;
+      }
+    }
+  }
+}
+
+@keyframes about-media-settle {
+  from { scale: 1; }
+  to { scale: .95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+}

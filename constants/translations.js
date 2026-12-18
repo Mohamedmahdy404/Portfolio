@@ -258,6 +258,8 @@ export const translations = {
     feedback: {
       eyebrow: "Client perspectives",
       title: "Client testimonials",
+      previousReview: "Previous testimonial",
+      nextReview: "Next testimonial",
       draftNotice: "The following names and texts are illustrative drafts for review, not actual client testimonials.",
       draftLabel: "Illustrative draft",
       sampleName: "Sample name",
@@ -557,6 +559,8 @@ export const translations = {
     feedback: {
       eyebrow: "تجربة العمل من منظور العميل",
       title: "آراء العملاء",
+      previousReview: "الرأي السابق",
+      nextReview: "الرأي التالي",
       draftNotice: "الأسماء والنصوص التالية مسودات توضيحية للمراجعة، وليست تقييمات فعلية من العملاء.",
       draftLabel: "مسودة توضيحية",
       sampleName: "اسم تجريبي",

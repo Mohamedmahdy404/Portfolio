@@ -411,7 +411,7 @@ function BuildWithUs() {
       className="relative mb-0 overflow-hidden px-4 pb-16 pt-10 text-ctnPrimaryLight dark:text-ctnPrimaryDark sm:px-8 md:mb-28 md:px-16 md:pb-24 md:pt-16"
     >
       <div className="mx-auto max-w-[1220px]">
-        <div className="max-w-3xl">
+        <div data-reveal className="max-w-3xl">
             <p className="text-sm font-semibold text-[#a98bff] sm:text-base">
               {labels.eyebrow}
             </p>

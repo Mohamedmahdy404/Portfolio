@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import ArrowIcon from "@/public/assets/icons/up-arrow.svg";
 import WhatsappIcon from "@/public/assets/icons/whatsapp.svg";
+import RevealWords from "./RevealWords";
 import styles from "./ProjectDemos.module.css";
 
 const demos = [{
@@ -84,21 +84,22 @@ function DemoPreview({ demo, labels }) {
 export default function ProjectDemos() {
   const { isArabic } = useLanguage();
   const labels = copy[isArabic ? "ar" : "en"];
-  const reduceMotion = useReducedMotion();
 
   return (
     <section id="project-demos" aria-labelledby="project-demos-title" dir={isArabic ? "rtl" : "ltr"} className="relative bg-bgPrimaryLight px-4 pb-12 pt-8 text-ctnPrimaryLight dark:bg-bgPrimaryDark dark:text-ctnPrimaryDark sm:px-8 md:px-16 md:pb-20 md:pt-12">
       <div className="mx-auto max-w-[1160px]">
         <header className="mb-7 max-w-3xl sm:mb-9">
           <p className="sectionSubText">{labels.eyebrow}</p>
-          <h2 id="project-demos-title" className="sectionHeadText mt-2">{labels.title}</h2>
+          <h2 data-reveal="title" id="project-demos-title" aria-label={labels.title} className="sectionHeadText mt-2">
+            <span aria-hidden="true"><RevealWords text={labels.title} isArabic={isArabic} /></span>
+          </h2>
           <p className="mt-4 text-sm leading-7 text-ctnSecondaryLight dark:text-ctnSecondaryDark sm:text-base">{labels.intro}</p>
         </header>
         <div className="grid gap-7">
           {demos.map((demo) => {
             const project = labels.projects[demo.id];
             return (
-              <motion.article key={demo.id} aria-labelledby={`demo-${demo.id}-title`} initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: reduceMotion ? 0 : 0.45 }} className={`${styles.demo} bg-bgSecondaryLight dark:bg-bgSecondaryDark`}>
+              <article key={demo.id} data-reveal aria-labelledby={`demo-${demo.id}-title`} className={`${styles.demo} bg-bgSecondaryLight dark:bg-bgSecondaryDark`}>
                 <div className={styles.introduction}>
                   <span className={styles.available}><i aria-hidden="true" />{labels.available}</span>
                   <h3 id={`demo-${demo.id}-title`} className={styles.name}>{project.name}</h3>
@@ -116,7 +117,7 @@ export default function ProjectDemos() {
                   </a>
                   <p className="text-center text-xs leading-6 text-ctnSecondaryLight dark:text-ctnSecondaryDark">{labels.note}</p>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

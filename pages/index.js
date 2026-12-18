@@ -24,6 +24,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { useLanguage } from "@/contexts/LanguageContext";
 import dynamic from "next/dynamic";
 import useDeferredCanvas from "@/utils/useDeferredCanvas";
+import usePortfolioReveals from "@/utils/usePortfolioReveals";
 const StarsCanvas = dynamic(() => import("@/components/canvas/Stars"), { ssr: false });
 
 function App({ loading }) {
@@ -34,9 +35,7 @@ function App({ loading }) {
     if (index >= 0) setSelectedProjectIndex(index);
   };
   const contactCanvas = useDeferredCanvas();
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-  }, []);
+  const revealRoot = usePortfolioReveals();
 
   const [isMobile, setIsMobile] = useState(null);
 
@@ -65,7 +64,7 @@ function App({ loading }) {
         <meta property="twitter:title" content={t.meta.title} />
         <meta property="twitter:description" content={t.meta.description} />
       </Head>
-      <main className="relative z-0 w-full h-full">
+      <main ref={revealRoot} className="relative z-0 w-full h-full">
       <div className=" bg-cover bg-no-repeat bg-center">
         <Navbar />
         <HeroBackground />

@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import PlanningIcon from "@/public/assets/icons/problem-solving.svg";
 import DataIcon from "@/public/assets/icons/backend.svg";
@@ -11,13 +10,12 @@ const icons = [PlanningIcon, DataIcon, LiveIcon, LaunchIcon];
 
 export default function WhyMe({ onOpenProject }) {
   const { t, direction } = useLanguage();
-  const reduceMotion = useReducedMotion();
   const content = t.whyMe;
 
   return (
     <section id="why-me" dir={direction} aria-labelledby="why-me-title" className="relative px-5 pt-16 sm:px-8 md:pt-24">
       <div className="mx-auto max-w-[1160px]">
-        <div className="mb-8 max-w-3xl md:mb-12">
+        <div data-reveal className="mb-8 max-w-3xl md:mb-12">
           <p className="sectionSubText">{content.eyebrow}</p>
           <h2 id="why-me-title" className="sectionHeadText mt-2">{content.title}</h2>
           <p className="mt-5 text-sm leading-8 text-ctnSecondaryLight dark:text-ctnSecondaryDark sm:text-base">{content.intro}</p>
@@ -27,13 +25,10 @@ export default function WhyMe({ onOpenProject }) {
           {content.items.map((item, index) => {
             const Icon = icons[index];
             return (
-              <motion.article
+              <article
                 key={item.projectName}
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: reduceMotion ? 0 : index * 0.06 }}
-                whileHover={reduceMotion ? undefined : { y: -3 }}
+                data-reveal
+                style={{ "--entry-duration": ".85s", "--entry-delay": `${(index % 2) * 220}ms` }}
                 className={`${styles.benefit} flex min-w-0 flex-col bg-bgSecondaryLight p-5 dark:bg-bgSecondaryDark sm:p-7`}
               >
                 <div className="mb-4 flex items-center gap-4">
@@ -50,7 +45,7 @@ export default function WhyMe({ onOpenProject }) {
                 <div className="mt-6 border-t border-primary/15 pt-4">
                   <ProjectReference projectName={item.projectName} label={content.openProject} onOpenProject={onOpenProject} withPreview />
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

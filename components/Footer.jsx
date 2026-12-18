@@ -10,6 +10,7 @@ function Footer() {
   return (
     <footer className="relative z-10 w-full border-t dark:border-white/10 border-black/10 px-6 py-8 sm:px-10">
       <div
+        data-reveal
         className={`mx-auto flex max-w-7xl flex-col items-center gap-4 text-center sm:flex-row sm:justify-between ${
           isArabic ? "sm:text-right" : "sm:text-left"
         }`}

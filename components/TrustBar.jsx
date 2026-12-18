@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import { experiences } from "@/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
 import styles from "./TrustBar.module.css";
@@ -14,6 +15,8 @@ const organizations = [
 export default function TrustBar() {
   const { t, isArabic } = useLanguage();
   const [paused, setPaused] = useState(false);
+  const viewport = useRef(null);
+  const inView = useInView(viewport);
   const renderOrganizations = (duplicate = false) => (
     <ul className={styles.group} aria-hidden={duplicate ? "true" : undefined}>
       {organizations.map(({ index, name }) => (
@@ -46,8 +49,8 @@ export default function TrustBar() {
           {isArabic ? (paused ? "تشغيل الحركة" : "إيقاف الحركة") : (paused ? "Resume motion" : "Pause motion")}
         </button>
       </div>
-      <div className={styles.viewport}>
-        <div className={styles.track} data-paused={paused}>
+      <div ref={viewport} className={styles.viewport}>
+        <div className={styles.track} data-paused={paused || !inView}>
           {renderOrganizations()}
           {renderOrganizations(true)}
         </div>

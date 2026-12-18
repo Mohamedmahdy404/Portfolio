@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
 import "@/styles/globals.css";
+import "@/styles/portfolio-motion.css";
 
 import PreLoader from "@/components/PreLoader";
 import { LanguageProvider } from "@/contexts/LanguageContext";

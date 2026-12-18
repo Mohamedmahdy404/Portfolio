@@ -1,24 +1,17 @@
-import { motion } from "framer-motion";
-import { fadeIn } from "@/utils/motion";
-
 function ServiceCard({ index, title, description, icon }) {
   return (
-    <motion.article
-      variants={fadeIn("up", "spring", index * 0.12, 0.7)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+    <article
+      data-reveal
+      style={{ "--entry-delay": `${index * 80}ms` }}
       className="mx-auto flex w-full max-w-[190px] flex-col items-center text-center sm:max-w-[330px]"
     >
       <div
-        className="service-orbit service-orbit-auto shine-sweep shine-sweep-auto relative flex aspect-square w-full items-center justify-center rounded-full border border-primary/25 bg-bgSecondaryLight/40 p-4 shadow-[0_18px_70px_rgba(128,77,238,0.08)] backdrop-blur-sm dark:bg-bgSecondaryDark/35"
-        style={{ "--service-delay": `${index * 0.7}s` }}
+        className="service-orbit relative flex aspect-square w-full items-center justify-center rounded-full border border-primary/25 bg-bgSecondaryLight/40 p-4 shadow-[0_18px_70px_rgba(128,77,238,0.08)] backdrop-blur-sm dark:bg-bgSecondaryDark/35"
       >
-        <div className="service-orbit-ring absolute inset-3 rounded-full border border-primary/20" />
+        <div className="absolute inset-3 rounded-full border border-primary/20" />
 
         <div
-          className="float-y relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-primary/40 bg-bgPrimaryLight p-3 text-primary shadow-[0_0_35px_rgba(128,77,238,0.16)] dark:bg-bgPrimaryDark sm:h-24 sm:w-24 sm:p-6"
-          style={{ animationDelay: `${index * 0.2}s` }}
+          className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-primary/40 bg-bgPrimaryLight p-3 text-primary shadow-[0_0_35px_rgba(128,77,238,0.16)] dark:bg-bgPrimaryDark sm:h-24 sm:w-24 sm:p-6"
         >
           {icon}
         </div>
@@ -31,7 +24,7 @@ function ServiceCard({ index, title, description, icon }) {
       <p className="mt-2 max-w-[180px] text-xs leading-6 text-ctnSecondaryLight dark:text-ctnSecondaryDark sm:max-w-[300px] sm:text-sm sm:leading-7">
         {description}
       </p>
-    </motion.article>
+    </article>
   );
 }
 

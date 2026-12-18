@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 import { socials } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 function About() {
@@ -14,23 +12,14 @@ function About() {
       className={`md:my-36 md:w-2/3 w-full h-full p-8 md:mt-[40svh] xl:mt-[150px] ${isArabic ? "xl:mr-36 lg:mr-12 text-right" : "xl:ml-36 lg:ml-12"}`}
       id="about"
     >
-      <motion.div
-        variants={textVariant()}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
-      >
+      <div data-reveal>
         <p className={"sectionSubText text-gray-300"}>{t.about.eyebrow}</p>
         <h2 className={"sectionHeadText text-white"}>{t.about.title}</h2>
-      </motion.div>
-      <motion.div
-        variants={fadeIn("", "", 0.1, 1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
+      </div>
+      <div
         className="mt-4 dark:text-ctnSecondaryDark text-gray-300 text-[17px] w-full leading-[30px] flex flex-col justify-between gap-6"
       >
-        <div>
+        <div data-reveal style={{ "--entry-delay": ".14s" }}>
           {t.about.body}
         </div>
         {/* removed single-email row: socials contains email icon already */}
@@ -54,7 +43,7 @@ function About() {
         >
           {t.about.resume}
         </a>
-      </motion.div>
+      </div>
     </section>
   );
 }

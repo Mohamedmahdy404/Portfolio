@@ -27,7 +27,7 @@
 
   .sectionHeadText {
     @apply dark:text-ctnPrimaryDark text-ctnPrimaryLight font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px];
-    animation: lights 5s 750ms linear infinite;
+    text-shadow: 0 0 .28em rgba(128, 77, 238, .28);
   }
 
   .sectionSubText {

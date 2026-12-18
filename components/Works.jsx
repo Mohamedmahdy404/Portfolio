@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from "react";
 import Tilt from "react-parallax-tilt";
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 import { projects } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
 import truncateText from "@/utils/truncate";
 import DetailsIcon from "./../public/assets/icons/up-arrow.svg";
 import ProjectLinks from "./ProjectLinks";
 import ProjectDetails from "./ProjectDetails";
+import RevealWords from "./RevealWords";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 function ProjectCard({
@@ -26,32 +25,30 @@ function ProjectCard({
   onDetails,
 }) {
   const CHAR_LIMIT = 280;
-  const [isCoarsePointer, setIsCoarsePointer] = useState(false);
+  const [canTilt, setCanTilt] = useState(false);
 
   useEffect(() => {
-    const coarsePointerQuery = window.matchMedia("(pointer: coarse)");
+    const tiltQuery = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const syncPreferences = () => {
-      setIsCoarsePointer(coarsePointerQuery.matches);
+      setCanTilt(tiltQuery.matches);
     };
 
     syncPreferences();
-    coarsePointerQuery.addEventListener("change", syncPreferences);
+    tiltQuery.addEventListener("change", syncPreferences);
 
     return () => {
-      coarsePointerQuery.removeEventListener("change", syncPreferences);
+      tiltQuery.removeEventListener("change", syncPreferences);
     };
   }, []);
 
   return (
-    <motion.div
-      variants={fadeIn("up", "spring", index * 0.12, 0.6)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
+    <div
+      data-reveal
+      style={{ "--entry-delay": `${(index % 3) * 70}ms` }}
       className="h-full w-full"
     >
       <Tilt
-        tiltEnable={!isCoarsePointer}
+        tiltEnable={canTilt}
         tiltMaxAngleX={10}
         tiltMaxAngleY={10}
         className={`dark:bg-bgSecondaryDark bg-bgSecondaryLight flex h-full w-full flex-col rounded-xl p-3 md:rounded-2xl md:p-5 ${latest_release ? "ring-1 ring-[#57d6bd]/80 shadow-[0_0_28px_rgba(87,214,189,0.15)]" : "shadow-sm shadow-primary"}`}
@@ -113,12 +110,12 @@ function ProjectCard({
           </button>
         </div>
       </Tilt>
-    </motion.div>
+    </div>
   );
 }
 
 function Works({ selectedIndex, onSelectProject }) {
-  const { t } = useLanguage();
+  const { t, isArabic } = useLanguage();
   const localizeProject = (project, index) => ({
     ...project,
     ...t.projects.items[index],
@@ -127,26 +124,21 @@ function Works({ selectedIndex, onSelectProject }) {
 
   return (
     <section className="xl:my-36 md:mx-36 p-4 md:p-8" id="projects">
-      <motion.div
-        variants={textVariant()}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
-      >
+      <div>
         <p className="sectionSubText">{t.projects.eyebrow}</p>
-        <h2 className="sectionHeadText">{t.projects.title}</h2>
-      </motion.div>
+        <h2 data-reveal="title" aria-label={t.projects.title} className="sectionHeadText">
+          <span aria-hidden="true"><RevealWords text={t.projects.title} isArabic={isArabic} /></span>
+        </h2>
+      </div>
 
       <div className="w-full flex">
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
+        <p
+          data-reveal
+          style={{ "--entry-delay": ".14s" }}
           className="mt-3 dark:text-ctnSecondaryDark text-ctnSecondaryLight text-[17px] max-w-3xl leading-[30px]"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
         >
           {t.projects.intro}
-        </motion.p>
+        </p>
       </div>
 
       <div className="mx-auto mt-10 grid max-w-[1160px] auto-rows-fr grid-cols-2 items-stretch gap-3 xs:gap-4 md:mt-20 md:grid-cols-2 md:gap-7 xl:grid-cols-3">

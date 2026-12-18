@@ -12,18 +12,53 @@
   box-shadow: 0 16px 40px rgba(128, 77, 238, 0.12);
 }
 
-.review {
-  animation: review-float 8s ease-in-out infinite;
-  animation-delay: var(--review-delay, 0s);
+.reviewTrack {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 16px;
+  padding-block: 4px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-@keyframes review-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.reviewTrack > div { scroll-snap-align: start; }
+
+.reviewControls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reviewArrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(128, 77, 238, .45);
+  border-radius: 6px;
+  color: inherit;
+}
+
+.reviewArrow svg { width: 12px; height: 12px; }
+.reviewArrow[aria-disabled="true"] { opacity: .45; cursor: default; }
+.reviewArrow:focus-visible { outline: 2px solid #804dee; outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .reviewTrack {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .reviewControls { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .benefit,
   .review { transition: none; }
-  .review { animation: none; }
+  .reviewTrack { scroll-behavior: auto; }
 }
